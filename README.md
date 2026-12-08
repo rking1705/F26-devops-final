@@ -8,9 +8,15 @@ Node.js/Express URL shortener (port 3000), deployed to a Google Cloud VM with Do
 
 \## Build and run with Docker
 
-&#x20;   docker build -t url-shortener .
 
-&#x20;   docker run -d --name url-shortener -p 3000:3000 url-shortener
+
+```bash
+
+docker build -t url-shortener .
+
+docker run -d --name url-shortener -p 3000:3000 url-shortener
+
+```
 
 
 
@@ -48,31 +54,41 @@ since both VMs are in the same Google Cloud project), `ansible\_user`, and
 
 
 
-
-
 \## Run the playbook
 
-&#x20;   ansible-playbook -i inventory.ini deploy.yml
 
 
+```bash
+
+ansible-playbook -i inventory.ini deploy.yml
+
+```
 
 
 
 \## Verify with curl (run on the VM)
 
-&#x20;   curl -i http://localhost:3000/
 
-&#x20;   curl -i -X POST http://localhost:3000/api/shorten -H 'Content-Type: application/json' -d '{"url":"https://example.com"}'
 
-&#x20;   (run the same request again: expect 200 and "existing": true)
+```bash
 
-&#x20;   curl -i http://localhost:3000/CODE
+curl -i http://localhost:3000/
 
-&#x20;   curl -i -X POST http://localhost:3000/api/shorten -H 'Content-Type: application/json' -d '{"url":"not-a-url"}'
+curl -i -X POST http://localhost:3000/api/shorten -H 'Content-Type: application/json' -d '{"url":"https://example.com"}'
+
+\# run the same request again: expect 200 and "existing": true
+
+curl -i http://localhost:3000/CODE
+
+curl -i -X POST http://localhost:3000/api/shorten -H 'Content-Type: application/json' -d '{"url":"not-a-url"}'
+
+```
 
 
 
 \## Changes to the provided app
+
+
 
 Added an `existing` boolean to the /api/shorten responses (false on 201, true on 200).
 
@@ -80,24 +96,35 @@ Added an `existing` boolean to the /api/shorten responses (false on 201, true on
 
 \## LLM usage
 
+
+
 I used Claude to help me with this project.
+
+
 
 How I used it:
 
 
 
 \- Drafting Dockerfile and .dockerignore.
-- Structuring deploy.yml and inventory.ini
-- Help debug Windows Powershell problems. I was initially unable to use npm due to my script execution policy. Set-ExecutionPolicy Fixed the issue and allowed me to continue.
-- Helped with using correct terminal syntax to set up SSH between MAIN VM and SECONDARY.
+
+\- Structuring deploy.yml and inventory.ini
+
+\- Help debug Windows Powershell problems. I was initially unable to use npm due to my script execution policy. Set-ExecutionPolicy Fixed the issue and allowed me to continue.
+
+\- Helped with using correct terminal syntax to set up SSH between MAIN VM and SECONDARY.
+
+
 
 What I did:
 
 
 
 \- Ran everything manually and interpreted/confirmed the results.
-- Forked the repo, cloned it, pushed changes as I went.
-- Filled in the values and key paths
+
+\- Forked the repo, cloned it, pushed changes as I went.
+
+\- Filled in the values and key paths
 
 \- Added the tag that returns "existing :True/False" given 200 or 201 response code.
 
@@ -114,9 +141,8 @@ Verifying results:
 \- I then SSH into my second VM to start running all 5 curl tests to verify functionality and consistency with the expected results.
 
 \- Ran locally with Node, confirmed that my first request returned "existing: False" --> This means there is not currently a shortened version of the URL available.
-- Second run returned "existing: True"
 
-
+\- Second run returned "existing: True"
 
 
 
