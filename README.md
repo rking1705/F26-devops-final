@@ -90,7 +90,7 @@ curl -i -X POST http://localhost:3000/api/shorten -H 'Content-Type: application/
 
 
 
-Added an `existing` boolean to the /api/shorten responses (false on 201, true on 200).
+Added an existing boolean to the /api/shorten responses (false on 201, true on 200).
 
 
 
